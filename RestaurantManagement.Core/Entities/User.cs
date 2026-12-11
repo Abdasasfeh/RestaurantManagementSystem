@@ -23,5 +23,9 @@ namespace RestaurantManagement.Core.Entities
 
         // One-to-One relationship
         public Customer? Customer { get; set; }
+
+        public ICollection<RefreshToken> RefreshTokens { get; set; }
+            = new List<RefreshToken>();
+
     }
 }

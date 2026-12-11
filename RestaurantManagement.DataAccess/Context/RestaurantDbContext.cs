@@ -32,6 +32,9 @@ namespace RestaurantManagement.DataAccess.Context
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Inventory> Inventories { get; set; }
 
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -45,6 +48,23 @@ namespace RestaurantManagement.DataAccess.Context
 
                 entity.Property(x => x.MinimumQuantity)
                       .HasPrecision(18, 2);
+
+            });
+            modelBuilder.Entity<RefreshToken>(entity =>
+            {
+                entity.HasKey(rt => rt.Id);
+
+                entity.Property(rt => rt.TokenHash)
+                    .IsRequired()
+                    .HasMaxLength(64);
+
+                entity.HasIndex(rt => rt.TokenHash)
+                    .IsUnique();
+
+                entity.HasOne(rt => rt.User)
+                    .WithMany(u => u.RefreshTokens)
+                    .HasForeignKey(rt => rt.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
 

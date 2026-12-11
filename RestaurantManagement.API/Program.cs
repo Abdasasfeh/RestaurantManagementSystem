@@ -1,13 +1,14 @@
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
-using RestaurantManagement.DataAccess.Context;
+using RestaurantManagement.API.Middleware;
+using RestaurantManagement.Core.Entities;
 using RestaurantManagement.Core.Interfaces;
 using RestaurantManagement.Core.Interfaces.Services;
+using RestaurantManagement.DataAccess.Context;
 using RestaurantManagement.DataAccess.Repositories;
 using RestaurantManagement.Infrastructure.Services;
-using RestaurantManagement.API.Middleware;
 using System.Text;
 
 namespace RestaurantManagement.API
@@ -24,11 +25,6 @@ namespace RestaurantManagement.API
             // Swagger
             builder.Services.AddEndpointsApiExplorer();
 
-            //builder.Services.AddSwaggerGen(options =>
-            //{
-            //    options.CustomSchemaIds(type =>
-            //        type.FullName ?? type.Name);
-            //});
             builder.Services.AddSwaggerGen(options =>
             {
                 options.CustomSchemaIds(type =>
@@ -70,6 +66,9 @@ namespace RestaurantManagement.API
             builder.Services.AddScoped<IRestaurantTableRepository, RestaurantTableRepository>();
             builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
             builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+            builder.Services.AddScoped<
+    IGenericRepository<RefreshToken>,
+    GenericRepository<RefreshToken>>();
 
             // Unit Of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();

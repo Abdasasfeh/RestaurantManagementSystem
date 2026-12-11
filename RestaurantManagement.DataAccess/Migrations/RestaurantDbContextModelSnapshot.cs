@@ -311,6 +311,41 @@ namespace RestaurantManagement.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RestaurantManagement.Core.Entities.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("RestaurantManagement.Core.Entities.Reservation", b =>
                 {
                     b.Property<int>("Id")
@@ -550,6 +585,17 @@ namespace RestaurantManagement.DataAccess.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("RestaurantManagement.Core.Entities.RefreshToken", b =>
+                {
+                    b.HasOne("RestaurantManagement.Core.Entities.User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("RestaurantManagement.Core.Entities.Reservation", b =>
                 {
                     b.HasOne("RestaurantManagement.Core.Entities.Customer", "Customer")
@@ -622,6 +668,8 @@ namespace RestaurantManagement.DataAccess.Migrations
             modelBuilder.Entity("RestaurantManagement.Core.Entities.User", b =>
                 {
                     b.Navigation("Customer");
+
+                    b.Navigation("RefreshTokens");
 
                     b.Navigation("UserRoles");
                 });

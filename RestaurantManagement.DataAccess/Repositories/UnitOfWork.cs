@@ -1,4 +1,5 @@
-﻿using RestaurantManagement.Core.Interfaces;
+﻿using RestaurantManagement.Core.Entities;
+using RestaurantManagement.Core.Interfaces;
 using RestaurantManagement.DataAccess.Context;
 
 namespace RestaurantManagement.DataAccess.Repositories
@@ -20,6 +21,9 @@ namespace RestaurantManagement.DataAccess.Repositories
         public IUserRoleRepository UserRoles { get; }
         public IInventoryRepository Inventories { get; }
 
+        public IGenericRepository<RefreshToken> RefreshTokens { get; }
+
+
         public UnitOfWork(
             RestaurantDbContext context,
             ICategoryRepository categories,
@@ -33,7 +37,13 @@ namespace RestaurantManagement.DataAccess.Repositories
             IRoleRepository roles,
             IUserRepository users,
             IUserRoleRepository userRoles,
-            IInventoryRepository inventory)
+            IInventoryRepository inventory,
+
+
+IGenericRepository<RefreshToken> refreshTokens
+
+
+)
         {
             _context = context;
 
@@ -49,6 +59,9 @@ namespace RestaurantManagement.DataAccess.Repositories
             Users = users;
             UserRoles = userRoles;
             Inventories = inventory;
+
+            RefreshTokens = refreshTokens;
+
         }
 
         public async Task<int> SaveChangesAsync(

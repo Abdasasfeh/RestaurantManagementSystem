@@ -12,5 +12,9 @@ namespace RestaurantManagement.Core.Interfaces.Services
         Task<AuthResponseDto> LoginAsync(
             LoginDto dto,
             CancellationToken cancellationToken = default);
+
+        Task<AuthResponseDto> RefreshTokenAsync(
+            RefreshTokenRequestDto dto,
+            CancellationToken cancellationToken = default);
     }
 }

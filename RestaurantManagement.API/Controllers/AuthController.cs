@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RestaurantManagement.Core.DTOs.Auth;
 using RestaurantManagement.Core.Interfaces.Services;
 
@@ -42,6 +41,24 @@ namespace RestaurantManagement.API.Controllers
             try
             {
                 var result = await _authService.LoginAsync(
+                    dto, cancellationToken);
+
+                return Ok(result);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken(
+            RefreshTokenRequestDto dto,
+            CancellationToken cancellationToken)
+        {
+            try
+            {
+                var result = await _authService.RefreshTokenAsync(
                     dto, cancellationToken);
 
                 return Ok(result);
