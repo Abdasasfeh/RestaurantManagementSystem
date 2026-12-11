@@ -99,6 +99,77 @@
             "description": "Sample registration request. Adjust fields if your RegisterDto differs."
           },
           "response": []
+        },
+        {
+          "name": "Refresh Token - Rotate",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(",
+                  "    \"previousRefreshToken\",",
+                  "    pm.collectionVariables.get(\"refreshToken\")",
+                  ");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Refresh successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const data = pm.response.json();",
+                  "",
+                  "pm.test(\"New access token received\", function () {",
+                  "    pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"New refresh token received\", function () {",
+                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "if (data.token) {",
+                  "    pm.collectionVariables.set(\"token\", data.token);",
+                  "}",
+                  "",
+                  "if (data.refreshToken) {",
+                  "    pm.collectionVariables.set(\"refreshToken\", data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Auth/refresh-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "refresh-token"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1782,6 +1853,14 @@
     {
       "key": "paymentId",
       "value": "1"
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "previousRefreshToken",
+      "value": ""
     }
   ]
 }
